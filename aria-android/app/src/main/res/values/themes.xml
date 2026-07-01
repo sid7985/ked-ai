@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base theme for the splash screen -->
+    <style name="Theme.Aria" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">#10131b</item>
+        <item name="android:navigationBarColor">#10131b</item>
+    </style>
+
+    <!-- Splash screen theme -->
+    <style name="Theme.Aria.Splash" parent="Theme.Aria">
+        <item name="android:windowBackground">#10131b</item>
+    </style>
+</resources>

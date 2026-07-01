@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Log - AI Assistant</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Smooth expand animation for reasoning chain */
+        .reasoning-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reasoning-content.expanded {
+            grid-template-rows: 1fr;
+        }
+        .reasoning-inner {
+            overflow: hidden;
+        }
+        .expand-icon {
+            transition: transform 0.3s ease;
+        }
+        .expanded-state .expand-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+<!-- Tailwind Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#00382e",
+                        "on-background": "#e0e2ed",
+                        "on-primary-container": "#1f008f",
+                        "surface-dim": "#10131b",
+                        "secondary": "#45f0cf",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary-fixed-variant": "#3c28bf",
+                        "tertiary-fixed": "#ffddb3",
+                        "primary-container": "#8a80ff",
+                        "surface": "#10131b",
+                        "on-surface-variant": "#c8c4d7",
+                        "surface-container-highest": "#32353d",
+                        "on-surface": "#e0e2ed",
+                        "inverse-on-surface": "#2d3038",
+                        "surface-tint": "#c5c0ff",
+                        "secondary-fixed-dim": "#27dfbe",
+                        "surface-bright": "#363941",
+                        "secondary-fixed": "#55fcda",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e0e2ed",
+                        "surface-container": "#1d2027",
+                        "outline-variant": "#474554",
+                        "tertiary-container": "#c28418",
+                        "on-primary": "#2500a2",
+                        "on-tertiary-container": "#3c2500",
+                        "inverse-primary": "#5546d7",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "primary": "#c5c0ff",
+                        "surface-container-low": "#181b23",
+                        "on-primary-fixed": "#140067",
+                        "background": "#10131b",
+                        "on-tertiary-fixed": "#291800",
+                        "on-secondary-container": "#005547",
+                        "surface-variant": "#32353d",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffb950",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#272a32",
+                        "secondary-container": "#00d3b3",
+                        "primary-fixed": "#e3dfff",
+                        "tertiary-fixed-dim": "#ffb950",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#452b00",
+                        "outline": "#928fa0",
+                        "on-secondary-fixed": "#00201a",
+                        "on-secondary-fixed-variant": "#005143",
+                        "surface-container-lowest": "#0b0e15"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "xs": "8px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter", "sans-serif"],
+                        "code-block": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "display-xl": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "code-block": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface/70 backdrop-blur-xl fixed top-0 w-full border-b border-tertiary/20 shadow-sm flex justify-between items-center px-margin-mobile h-16 z-50">
+<button class="text-primary hover:bg-surface-container-highest transition-colors active:scale-95 duration-200 p-2 -ml-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="bubble_chart">bubble_chart</span>
+</button>
+<h1 class="font-display-lg text-display-lg font-bold text-primary">AI Assistant</h1>
+<button class="text-primary hover:bg-surface-container-highest transition-colors active:scale-95 duration-200 p-2 -mr-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="cloud_done">cloud_done</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 mt-16 mb-24 w-full max-w-3xl mx-auto px-margin-mobile md:px-lg py-lg flex flex-col gap-lg">
+<!-- Header Section -->
+<div class="flex flex-col gap-xs">
+<h2 class="font-display-xl text-display-xl text-on-surface">Audit Log</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Full transparency on recent actions and data access.</p>
+</div>
+<!-- Data Access Chips -->
+<div class="flex flex-col gap-sm">
+<h3 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Recently Accessed Data</h3>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                    Calendar
+                </div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+                    SMS
+                </div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+                    Health
+                </div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+                    Email
+                </div>
+</div>
+</div>
+<!-- Timeline -->
+<div class="flex flex-col gap-xl relative mt-4">
+<!-- Timeline vertical line (hidden on very small screens, subtle on others) -->
+<div class="absolute left-[11px] top-8 bottom-0 w-px bg-outline-variant/30 hidden sm:block"></div>
+<!-- Day Group: Today -->
+<div class="flex flex-col gap-md relative">
+<div class="flex items-center gap-4 sm:ml-8">
+<div class="absolute left-0 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant/50 hidden sm:flex">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Today</h4>
+</div>
+<!-- Action Card 1: AUTOMATION -->
+<div class="bg-surface-container rounded-xl p-4 flex flex-col gap-3 shadow-md border border-white/5 sm:ml-8 card-toggle cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-code-block text-code-block tracking-wider uppercase bg-primary-container/20 text-primary border border-primary/20">
+                                AUTOMATION
+                            </span>
+<span class="font-label-sm text-label-sm text-outline">09:41 AM</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant expand-icon">expand_more</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mt-0.5">face</span>
+<p class="font-body-md text-body-md text-on-surface"><span class="text-on-surface-variant">You:</span> Optimize my morning routine for today.</p>
+</div>
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5">smart_toy</span>
+<p class="font-body-md text-body-md text-on-surface"><span class="text-primary">Action:</span> Rescheduled 10AM meeting and set focus mode.</p>
+</div>
+</div>
+<!-- Expandable Reasoning -->
+<div class="reasoning-content">
+<div class="reasoning-inner pt-3 border-t border-outline-variant/20 mt-2">
+<div class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant/30 font-code-block text-code-block text-on-surface-variant flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">subdirectory_arrow_right</span>
+<span>READ Calendar: Found conflict at 10:00 AM (Sync with Design)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">subdirectory_arrow_right</span>
+<span>READ Health: Sleep score 65 (Sub-optimal)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">subdirectory_arrow_right</span>
+<span>WRITE Calendar: Proposed move to 11:30 AM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">subdirectory_arrow_right</span>
+<span>SEND Email: Drafted rescheduling note to attendees</span>
+</div>
+<div class="mt-2 text-primary">-&gt; Goal Achieved: Cleared 90min focus block for deep work.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Card 2: READ -->
+<div class="bg-surface-container rounded-xl p-4 flex flex-col gap-3 shadow-md border border-white/5 sm:ml-8 card-toggle cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-code-block text-code-block tracking-wider uppercase bg-secondary/10 text-secondary border border-secondary/20">
+                                READ
+                            </span>
+<span class="font-label-sm text-label-sm text-outline">08:15 AM</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant expand-icon">expand_more</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mt-0.5">timer</span>
+<p class="font-body-md text-body-md text-on-surface"><span class="text-on-surface-variant">Trigger:</span> Scheduled Daily Briefing</p>
+</div>
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">smart_toy</span>
+<p class="font-body-md text-body-md text-on-surface"><span class="text-secondary">Action:</span> Summarized unread priority emails.</p>
+</div>
+</div>
+<!-- Expandable Reasoning -->
+<div class="reasoning-content">
+<div class="reasoning-inner pt-3 border-t border-outline-variant/20 mt-2">
+<div class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant/30 font-code-block text-code-block text-on-surface-variant flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">subdirectory_arrow_right</span>
+<span>SEARCH Email: query="is:unread label:priority"</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">subdirectory_arrow_right</span>
+<span>READ Email: Extracted key points from 3 threads</span>
+</div>
+<div class="mt-2 text-secondary">-&gt; Generated 40-word audio synthesis for briefing.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Day Group: Yesterday -->
+<div class="flex flex-col gap-md relative">
+<div class="flex items-center gap-4 sm:ml-8">
+<div class="absolute left-0 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant/50 hidden sm:flex">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Yesterday</h4>
+</div>
+<!-- Action Card 3: SEND -->
+<div class="bg-surface-container rounded-xl p-4 flex flex-col gap-3 shadow-md border border-white/5 sm:ml-8 card-toggle cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-code-block text-code-block tracking-wider uppercase bg-tertiary/10 text-tertiary border border-tertiary/20">
+                                SEND
+                            </span>
+<span class="font-label-sm text-label-sm text-outline">06:30 PM</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant expand-icon">expand_more</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mt-0.5">face</span>
+<p class="font-body-md text-body-md text-on-surface"><span class="text-on-surface-variant">You:</span> Tell Sarah I'm running 10 mins late.</p>
+</div>
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] text-tertiary mt-0.5">smart_toy</span>
+<p class="font-body-md text-body-md text-on-surface"><span class="text-tertiary">Action:</span> Sent SMS to Sarah Jenkins.</p>
+</div>
+</div>
+<!-- Expandable Reasoning -->
+<div class="reasoning-content">
+<div class="reasoning-inner pt-3 border-t border-outline-variant/20 mt-2">
+<div class="bg-surface-container-lowest rounded-lg p-3 border border-outline-variant/30 font-code-block text-code-block text-on-surface-variant flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">subdirectory_arrow_right</span>
+<span>SEARCH Contacts: name="Sarah" -&gt; Found "Sarah Jenkins"</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">subdirectory_arrow_right</span>
+<span>WRITE SMS: "Hey, running about 10 mins behind. See you soon!"</span>
+</div>
+<div class="mt-2 text-tertiary">-&gt; Message delivered via carrier network.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container/70 backdrop-blur-xl fixed bottom-0 w-full rounded-t-xl border-t border-tertiary/20 shadow-lg flex justify-around items-center px-4 py-3 z-50 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="hidden">chat_bubble</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="hidden">insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="hidden">psychology</span>
+</a>
+<!-- Active Tab: Settings (Audit Log context) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 hover:text-primary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="hidden">settings</span>
+</a>
+</nav>
+<!-- Desktop Navigation Alternative (Hidden on Mobile) -->
+<nav class="fixed left-0 top-16 bottom-0 w-20 border-r border-tertiary/20 bg-surface/50 backdrop-blur-md hidden md:flex flex-col items-center py-lg gap-8 z-40">
+<a class="p-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors tooltip" data-tip="Chat" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+</a>
+<a class="p-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors tooltip" data-tip="Insights" href="#">
+<span class="material-symbols-outlined">insights</span>
+</a>
+<a class="p-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors tooltip" data-tip="Reasoning" href="#">
+<span class="material-symbols-outlined">psychology</span>
+</a>
+<a class="p-3 rounded-xl bg-primary-container text-on-primary-container tooltip" data-tip="Settings" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</a>
+</nav>
+<!-- Interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card-toggle');
+            
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const content = card.querySelector('.reasoning-content');
+                    card.classList.toggle('expanded-state');
+                    content.classList.toggle('expanded');
+                });
+            });
+
+            // Expand the first one by default for demonstration
+            if(cards.length > 0) {
+                cards[0].classList.add('expanded-state');
+                cards[0].querySelector('.reasoning-content').classList.add('expanded');
+            }
+        });
+    </script>
+</body></html>

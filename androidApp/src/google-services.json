@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1057645173360",
+    "project_id": "arkai-9f7db",
+    "storage_bucket": "arkai-9f7db.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1057645173360:android:b5b0d0f6f549fe7562b2b5",
+        "android_client_info": {
+          "package_name": "com.kedbyte.arkai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFCJKFTe8br1ysER7dGWP_---6WXQJbGc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

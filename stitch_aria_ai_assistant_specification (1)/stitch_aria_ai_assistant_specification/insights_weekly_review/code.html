@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Insights / Weekly Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "tertiary-fixed": "#ffddb3",
+                            "surface-container-high": "#272a32",
+                            "outline": "#928fa0",
+                            "surface-tint": "#c5c0ff",
+                            "secondary-fixed": "#55fcda",
+                            "on-primary": "#2500a2",
+                            "on-error-container": "#ffdad6",
+                            "inverse-on-surface": "#2d3038",
+                            "on-primary-container": "#1f008f",
+                            "surface": "#10131b",
+                            "on-secondary": "#00382e",
+                            "background": "#10131b",
+                            "secondary-container": "#00d3b3",
+                            "on-tertiary-container": "#3c2500",
+                            "surface-bright": "#363941",
+                            "surface-dim": "#10131b",
+                            "outline-variant": "#474554",
+                            "on-error": "#690005",
+                            "tertiary-fixed-dim": "#ffb950",
+                            "secondary": "#45f0cf",
+                            "on-tertiary-fixed-variant": "#633f00",
+                            "tertiary-container": "#c28418",
+                            "on-secondary-container": "#005547",
+                            "inverse-surface": "#e0e2ed",
+                            "on-primary-fixed-variant": "#3c28bf",
+                            "primary": "#c5c0ff",
+                            "on-tertiary-fixed": "#291800",
+                            "on-secondary-fixed-variant": "#005143",
+                            "on-tertiary": "#452b00",
+                            "on-secondary-fixed": "#00201a",
+                            "surface-container-low": "#181b23",
+                            "on-surface-variant": "#c8c4d7",
+                            "primary-fixed": "#e3dfff",
+                            "error-container": "#93000a",
+                            "error": "#ffb4ab",
+                            "on-background": "#e0e2ed",
+                            "surface-container-highest": "#32353d",
+                            "on-surface": "#e0e2ed",
+                            "secondary-fixed-dim": "#27dfbe",
+                            "surface-container": "#1d2027",
+                            "primary-container": "#8a80ff",
+                            "primary-fixed-dim": "#c5c0ff",
+                            "surface-variant": "#32353d",
+                            "surface-container-lowest": "#0b0e15",
+                            "on-primary-fixed": "#140067",
+                            "tertiary": "#ffb950",
+                            "inverse-primary": "#5546d7"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "base": "4px",
+                            "xs": "8px",
+                            "xl": "32px",
+                            "sm": "12px",
+                            "lg": "24px",
+                            "md": "16px",
+                            "margin-mobile": "20px",
+                            "gutter": "16px"
+                    },
+                    "fontFamily": {
+                            "display-lg": ["Inter"],
+                            "display-xl": ["Inter"],
+                            "code-block": ["JetBrains Mono"],
+                            "label-sm": ["Inter"],
+                            "body-md": ["Inter"],
+                            "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                            "display-lg": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "display-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "code-block": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(39, 42, 50, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 221, 179, 0.2); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Bar Chart Animations */
+        .bar-chart-fill { transform-origin: bottom; animation: growUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes growUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-50 sticky top-0 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-tertiary/20 shadow-sm transition-transform hover:opacity-80">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">arrow_back</span>
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface">Insights</h1>
+</div>
+<div class="flex items-center gap-sm cursor-pointer glass-panel px-sm py-xs rounded-full">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Jun 16–22</span>
+<span class="material-symbols-outlined text-primary text-sm">calendar_month</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="max-w-screen-md mx-auto px-margin-mobile pt-md pb-xl">
+<!-- Tabs -->
+<nav class="flex overflow-x-auto no-scrollbar gap-sm mb-lg pb-base">
+<button class="tab-btn font-label-sm text-label-sm bg-primary-container text-on-primary-container px-md py-xs rounded-full whitespace-nowrap transition-colors" data-target="this-week">This Week</button>
+<button class="tab-btn font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-variant/50 px-md py-xs rounded-full whitespace-nowrap transition-colors" data-target="productivity">Productivity</button>
+<button class="tab-btn font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-variant/50 px-md py-xs rounded-full whitespace-nowrap transition-colors" data-target="health">Health</button>
+</nav>
+<!-- Tab: This Week -->
+<section class="tab-content active space-y-lg" id="this-week">
+<!-- Hero Card -->
+<div class="bg-surface-container-high rounded-[20px] p-lg border border-outline-variant/30 shadow-lg shadow-primary/5">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Week of June 16–22</p>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-md max-w-[90%]">Solid week — <span class="text-primary">78% tasks done.</span> Sleep needs work.</h2>
+<div class="flex flex-wrap gap-xs">
+<div class="flex items-center gap-xs bg-surface-container py-xs px-sm rounded-full border border-outline-variant/50">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface">14 Tasks</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container py-xs px-sm rounded-full border border-outline-variant/50">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+<span class="font-label-sm text-label-sm text-on-surface">6h 10m Avg</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container py-xs px-sm rounded-full border border-outline-variant/50">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">directions_walk</span>
+<span class="font-label-sm text-label-sm text-on-surface">7.2k Steps</span>
+</div>
+</div>
+</div>
+<!-- Metric Grid 2x2 -->
+<div class="grid grid-cols-2 gap-sm">
+<!-- Tasks -->
+<div class="bg-surface-container-low rounded-2xl p-md border-l-2 border-primary hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-primary">task_alt</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-base">Tasks</p>
+<p class="font-display-xl text-display-xl text-on-surface mb-sm">14<span class="text-on-surface-variant text-lg">/18</span></p>
+<div class="flex items-center gap-base text-secondary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-label-sm text-label-sm">+12% vs last week</span>
+</div>
+</div>
+<!-- Sleep -->
+<div class="bg-surface-container-low rounded-2xl p-md border-l-2 border-tertiary hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-tertiary">bedtime</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-base">Avg Sleep</p>
+<p class="font-display-xl text-display-xl text-on-surface mb-sm">6h <span class="text-on-surface-variant text-lg">10m</span></p>
+<div class="flex items-center gap-base text-error">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span class="font-label-sm text-label-sm">-45m vs last week</span>
+</div>
+</div>
+<!-- Steps -->
+<div class="bg-surface-container-low rounded-2xl p-md border-l-2 border-secondary hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-secondary">footprint</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-base">Daily Steps</p>
+<p class="font-display-xl text-display-xl text-on-surface mb-sm">7,240</p>
+<div class="flex items-center gap-base text-secondary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-label-sm text-label-sm">+8% vs last week</span>
+</div>
+</div>
+<!-- Focus -->
+<div class="bg-surface-container-low rounded-2xl p-md border-l-2 border-tertiary-fixed-dim hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">center_focus_strong</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-base">Focus Time</p>
+<p class="font-display-xl text-display-xl text-on-surface mb-sm">3h <span class="text-on-surface-variant text-lg">20m</span></p>
+<div class="flex items-center gap-base text-secondary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-label-sm text-label-sm">+2h vs last week</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Tab: Productivity (Placeholder) -->
+<section class="tab-content" id="productivity">
+<div class="flex flex-col items-center justify-center py-xl text-on-surface-variant">
+<span class="material-symbols-outlined text-[48px] mb-md opacity-50">query_stats</span>
+<p class="font-body-lg text-body-lg text-center max-w-sm">Detailed productivity analytics are being processed for this period.</p>
+</div>
+</section>
+<!-- Tab: Health -->
+<section class="tab-content space-y-lg" id="health">
+<!-- Sleep Chart -->
+<div class="bg-surface-container-low rounded-2xl p-md border border-outline-variant/30">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-body-lg text-body-lg font-medium text-on-surface">Sleep Duration</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Goal: 8h</span>
+</div>
+<div class="h-32 flex items-end justify-between gap-base relative">
+<!-- Goal Line -->
+<div class="absolute top-[20%] left-0 right-0 border-t border-dashed border-outline-variant/50 z-0"></div>
+<!-- Bars -->
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-error rounded-t-sm bar-chart-fill" style="height: 50%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">M</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-tertiary rounded-t-sm bar-chart-fill" style="height: 65%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">T</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary rounded-t-sm bar-chart-fill" style="height: 85%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">W</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-error rounded-t-sm bar-chart-fill" style="height: 40%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">T</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-tertiary rounded-t-sm bar-chart-fill" style="height: 70%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">F</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary rounded-t-sm bar-chart-fill" style="height: 95%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">S</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary rounded-t-sm bar-chart-fill" style="height: 90%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">S</span>
+</div>
+</div>
+</div>
+<!-- Steps Chart -->
+<div class="bg-surface-container-low rounded-2xl p-md border border-outline-variant/30">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-body-lg text-body-lg font-medium text-on-surface">Daily Steps</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Goal: 10k</span>
+</div>
+<div class="h-32 flex items-end justify-between gap-base relative">
+<!-- Goal Line -->
+<div class="absolute top-[25%] left-0 right-0 border-t border-dashed border-secondary/50 z-0"></div>
+<!-- Bars -->
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary-container rounded-t-sm bar-chart-fill opacity-70" style="height: 60%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">M</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary-container rounded-t-sm bar-chart-fill opacity-70" style="height: 80%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">T</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary rounded-t-sm bar-chart-fill" style="height: 110%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">W</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary-container rounded-t-sm bar-chart-fill opacity-70" style="height: 50%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">T</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary-container rounded-t-sm bar-chart-fill opacity-70" style="height: 75%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">F</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary rounded-t-sm bar-chart-fill" style="height: 120%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">S</span>
+</div>
+<div class="w-full flex flex-col items-center z-10">
+<div class="w-full bg-secondary-container rounded-t-sm bar-chart-fill opacity-70" style="height: 65%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-xs">S</span>
+</div>
+</div>
+</div>
+<!-- Health Insight Card -->
+<div class="rounded-2xl p-md bg-gradient-to-br from-surface-container-high to-surface-container relative overflow-hidden border border-outline-variant/30 shadow-lg">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+<div class="flex items-start gap-md relative z-10">
+<div class="p-sm bg-surface rounded-full shadow-inner flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-medium text-on-surface mb-xs">Energy Pattern Detected</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">You consistently sleep less than 6 hours on Mondays and Thursdays, correlating with lower task completion on subsequent days. Consider shifting deep-work to Wednesdays.</p>
+<button class="w-full py-sm px-md bg-secondary/20 hover:bg-secondary/30 text-secondary font-label-sm text-label-sm rounded-full transition-colors border border-secondary/30 flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                            Apply to my schedule
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center px-md pb-xs bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl border border-tertiary/20 shadow-lg shadow-primary/10 rounded-full mx-margin-mobile mb-xs h-[68px] md:hidden">
+<button class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant p-3 hover:bg-surface-variant/50 rounded-full transition-colors group">
+<span class="material-symbols-outlined group-active:scale-90 duration-200 text-[24px]">home</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant p-3 hover:bg-surface-variant/50 rounded-full transition-colors group">
+<span class="material-symbols-outlined group-active:scale-90 duration-200 text-[24px]">chat_bubble</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant p-3 hover:bg-surface-variant/50 rounded-full transition-colors group">
+<span class="material-symbols-outlined group-active:scale-90 duration-200 text-[24px]">event_repeat</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full bg-primary-container text-on-primary-container rounded-full p-3 group">
+<span class="material-symbols-outlined group-active:scale-90 duration-200 text-[24px]" style="font-variation-settings: 'FILL' 1;">insights</span>
+</button>
+</nav>
+<script>
+        // Tab Switching Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active from all
+                    tabBtns.forEach(b => {
+                        b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                        b.classList.add('text-on-surface-variant');
+                    });
+                    tabContents.forEach(c => {
+                        c.classList.remove('active');
+                    });
+
+                    // Add active to clicked
+                    btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                    btn.classList.remove('text-on-surface-variant');
+                    
+                    const targetId = btn.getAttribute('data-target');
+                    const targetContent = document.getElementById(targetId);
+                    if(targetContent) {
+                        targetContent.classList.add('active');
+                        // Re-trigger bar chart animations if health tab
+                        if(targetId === 'health') {
+                            const bars = targetContent.querySelectorAll('.bar-chart-fill');
+                            bars.forEach(bar => {
+                                bar.style.animation = 'none';
+                                bar.offsetHeight; // trigger reflow
+                                bar.style.animation = null; 
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

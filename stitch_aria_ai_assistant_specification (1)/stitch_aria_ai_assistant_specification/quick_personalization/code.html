@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARIA - Quick Personalization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#005547",
+                        "on-secondary": "#00382e",
+                        "surface-container-highest": "#32353d",
+                        "on-tertiary": "#452b00",
+                        "on-primary-fixed-variant": "#3c28bf",
+                        "on-tertiary-fixed": "#291800",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1d2027",
+                        "on-error": "#690005",
+                        "tertiary-container": "#c28418",
+                        "secondary-fixed": "#55fcda",
+                        "primary": "#c5c0ff",
+                        "surface": "#10131b",
+                        "surface-variant": "#32353d",
+                        "tertiary-fixed-dim": "#ffb950",
+                        "surface-tint": "#c5c0ff",
+                        "inverse-surface": "#e0e2ed",
+                        "background": "#10131b",
+                        "on-primary-fixed": "#140067",
+                        "secondary": "#45f0cf",
+                        "on-secondary-fixed-variant": "#005143",
+                        "outline": "#928fa0",
+                        "on-primary": "#2500a2",
+                        "on-surface-variant": "#c8c4d7",
+                        "on-surface": "#e0e2ed",
+                        "on-background": "#e0e2ed",
+                        "secondary-container": "#00d3b3",
+                        "surface-container-lowest": "#0b0e15",
+                        "secondary-fixed-dim": "#27dfbe",
+                        "primary-container": "#8a80ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-container-low": "#181b23",
+                        "inverse-primary": "#5546d7",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00201a",
+                        "inverse-on-surface": "#2d3038",
+                        "surface-container-high": "#272a32",
+                        "tertiary": "#ffb950",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "surface-dim": "#10131b",
+                        "tertiary-fixed": "#ffddb3",
+                        "outline-variant": "#474554",
+                        "on-tertiary-container": "#3c2500",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#1f008f",
+                        "primary-fixed": "#e3dfff",
+                        "surface-bright": "#363941"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "chip": "12px",
+                        "btn": "14px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "28": "28px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "code-block": ["JetBrains Mono"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "code-block": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}]
+                    },
+                    boxShadow: {
+                        'primary-glow': '0 0 20px rgba(197, 192, 255, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .chip {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .chip.selected {
+            background-color: theme('colors.primary-container');
+            color: theme('colors.on-primary-container');
+            border-color: theme('colors.primary');
+            box-shadow: theme('boxShadow.primary-glow');
+        }
+        
+        /* Subtle ambient glow effect */
+        .ambient-glow {
+            position: absolute;
+            top: -10%;
+            right: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(138, 128, 255, 0.1) 0%, rgba(16, 19, 27, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen w-full relative overflow-x-hidden flex flex-col font-body-md">
+<div class="ambient-glow"></div>
+<!-- Navigation Header (Transactional Context - No Shared Nav Components) -->
+<header class="fixed top-0 w-full z-50 flex items-center px-margin-mobile h-16 bg-surface/70 backdrop-blur-xl border-b border-surface-variant/20">
+<button aria-label="Go back" class="text-on-surface-variant hover:text-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-full p-2 -ml-2">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex-1 text-center pr-8"> <!-- pr-8 offsets the back button width to center text -->
+<span class="font-body-md text-title-md text-on-surface">Just 2 questions</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-margin-mobile pt-[calc(64px+28px)] pb-[calc(100px+env(safe-area-inset-bottom))] flex flex-col max-w-2xl mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-28">
+<h1 class="font-display-lg text-display-md text-on-surface mb-xs">What should I focus on first?</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Choose all that apply — you can change this anytime.</p>
+</div>
+<!-- Interactive Chip Grid -->
+<div class="flex flex-wrap gap-md" id="focus-chips">
+<button aria-pressed="false" class="chip flex items-center gap-xs px-4 py-3 rounded-chip bg-surface-container border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-high focus:outline-none">
+<span class="text-xl">📚</span>
+<span class="font-body-md text-body-md font-medium">Study &amp; Exams</span>
+</button>
+<button aria-pressed="false" class="chip flex items-center gap-xs px-4 py-3 rounded-chip bg-surface-container border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-high focus:outline-none">
+<span class="text-xl">💼</span>
+<span class="font-body-md text-body-md font-medium">Work &amp; Productivity</span>
+</button>
+<button aria-pressed="false" class="chip flex items-center gap-xs px-4 py-3 rounded-chip bg-surface-container border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-high focus:outline-none">
+<span class="text-xl">🏃</span>
+<span class="font-body-md text-body-md font-medium">Health &amp; Fitness</span>
+</button>
+<button aria-pressed="false" class="chip flex items-center gap-xs px-4 py-3 rounded-chip bg-surface-container border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-high focus:outline-none">
+<span class="text-xl">💬</span>
+<span class="font-body-md text-body-md font-medium">Messaging &amp; Social</span>
+</button>
+<button aria-pressed="false" class="chip flex items-center gap-xs px-4 py-3 rounded-chip bg-surface-container border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-high focus:outline-none">
+<span class="text-xl">🤖</span>
+<span class="font-body-md text-body-md font-medium">Automations &amp; Routines</span>
+</button>
+<button aria-pressed="false" class="chip flex items-center gap-xs px-4 py-3 rounded-chip bg-surface-container border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-high focus:outline-none">
+<span class="text-xl">🎨</span>
+<span class="font-body-md text-body-md font-medium">Content Creation</span>
+</button>
+<button aria-pressed="false" class="chip flex items-center gap-xs px-4 py-3 rounded-chip bg-surface-container border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-high focus:outline-none">
+<span class="text-xl">🧠</span>
+<span class="font-body-md text-body-md font-medium">Deep Focus &amp; Learning</span>
+</button>
+</div>
+</main>
+<!-- Fixed Bottom Action -->
+<div class="fixed bottom-0 left-0 w-full px-margin-mobile pb-[max(env(safe-area-inset-bottom),24px)] pt-4 bg-gradient-to-t from-background via-background to-transparent z-40 flex justify-center pointer-events-none">
+<div class="w-full max-w-2xl pointer-events-auto">
+<button class="w-full py-4 rounded-btn bg-surface-variant text-on-surface-variant font-display-lg text-body-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300" disabled="" id="done-btn">
+<span>Done</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chips = document.querySelectorAll('.chip');
+            const doneBtn = document.getElementById('done-btn');
+            
+            function updateDoneButtonState() {
+                const hasSelection = document.querySelectorAll('.chip.selected').length > 0;
+                if (hasSelection) {
+                    doneBtn.classList.remove('bg-surface-variant', 'text-on-surface-variant');
+                    doneBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-primary-glow');
+                    doneBtn.removeAttribute('disabled');
+                } else {
+                    doneBtn.classList.add('bg-surface-variant', 'text-on-surface-variant');
+                    doneBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-primary-glow');
+                    doneBtn.setAttribute('disabled', 'true');
+                }
+            }
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    
+                    // Update ARIA state
+                    const isPressed = this.getAttribute('aria-pressed') === 'true';
+                    this.setAttribute('aria-pressed', !isPressed);
+                    
+                    // Add subtle pop animation
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 100);
+
+                    updateDoneButtonState();
+                });
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARIA - Assistant Chat</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS & Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-container": "#005547",
+                        "on-secondary": "#00382e",
+                        "surface-container-highest": "#32353d",
+                        "on-tertiary": "#452b00",
+                        "on-primary-fixed-variant": "#3c28bf",
+                        "on-tertiary-fixed": "#291800",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1d2027",
+                        "on-error": "#690005",
+                        "tertiary-container": "#c28418",
+                        "secondary-fixed": "#55fcda",
+                        "primary": "#c5c0ff",
+                        "surface": "#10131b",
+                        "surface-variant": "#32353d",
+                        "tertiary-fixed-dim": "#ffb950",
+                        "surface-tint": "#c5c0ff",
+                        "inverse-surface": "#e0e2ed",
+                        "background": "#10131b",
+                        "on-primary-fixed": "#140067",
+                        "secondary": "#45f0cf",
+                        "on-secondary-fixed-variant": "#005143",
+                        "outline": "#928fa0",
+                        "on-primary": "#2500a2",
+                        "on-surface-variant": "#c8c4d7",
+                        "on-surface": "#e0e2ed",
+                        "on-background": "#e0e2ed",
+                        "secondary-container": "#00d3b3",
+                        "surface-container-lowest": "#0b0e15",
+                        "secondary-fixed-dim": "#27dfbe",
+                        "primary-container": "#8a80ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-container-low": "#181b23",
+                        "inverse-primary": "#5546d7",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00201a",
+                        "inverse-on-surface": "#2d3038",
+                        "surface-container-high": "#272a32",
+                        "tertiary": "#ffb950",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "surface-dim": "#10131b",
+                        "tertiary-fixed": "#ffddb3",
+                        "outline-variant": "#474554",
+                        "on-tertiary-container": "#3c2500",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#1f008f",
+                        "primary-fixed": "#e3dfff",
+                        "surface-bright": "#363941"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "xs": "8px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "code-block": ["JetBrains Mono"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-block": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Animations */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        .dot-pulse span {
+            animation: pulse-dot 1.4s infinite ease-in-out both;
+        }
+        .dot-pulse span:nth-child(1) { animation-delay: -0.32s; }
+        .dot-pulse span:nth-child(2) { animation-delay: -0.16s; }
+        
+        /* Hide scrollbar for cleaner UI */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #32353d; border-radius: 4px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md h-screen w-full overflow-hidden flex flex-col selection:bg-primary/30">
+<!-- TopAppBar -->
+<!-- JSON Blueprint: fixed top-0 w-full z-50 | bg-surface/70 backdrop-blur-xl | shadow-sm -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl shadow-sm md:hidden">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full">
+<button class="text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-full transition-colors scale-95 active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="blur_on">blur_on</span>
+</button>
+<div class="flex flex-col items-center justify-center">
+<div class="flex items-center gap-2">
+<h1 class="font-display-lg text-display-lg font-bold tracking-tight text-primary">ARIA</h1>
+<div class="flex items-center gap-1 bg-secondary-container/20 px-2 py-0.5 rounded-full border border-secondary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(69,240,207,0.6)]"></span>
+<span class="font-label-sm text-label-sm text-secondary-fixed">On-device</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-full transition-colors scale-95 active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-3xl mx-auto overflow-y-auto pt-24 pb-48 px-margin-mobile flex flex-col gap-lg">
+<!-- Timestamp -->
+<div class="flex justify-center w-full">
+<span class="font-label-sm text-label-sm text-on-surface-variant/60 uppercase tracking-wider">Today, 10:42 AM</span>
+</div>
+<!-- System Context Card (Optional subtle opener) -->
+<div class="self-center bg-surface-container-low rounded-xl px-4 py-2 border border-outline-variant/20 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span>
+<span class="font-body-md text-body-md text-on-surface-variant">End-to-end encrypted locally</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col max-w-[85%] self-end">
+<div class="bg-primary text-on-primary px-5 py-3.5 rounded-2xl rounded-br-sm shadow-[0_4px_24px_rgba(197,192,255,0.15)]">
+<p class="font-body-lg text-body-lg">Can you plan my day? I have a sync at 2 PM and need to message Sarah about the designs beforehand.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant/60 self-end mt-1">Delivered</span>
+</div>
+<!-- AI Message Wrapper -->
+<div class="flex flex-col max-w-[85%] self-start gap-2">
+<div class="flex items-center gap-3 ml-1 mb-1">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center border border-primary/20 shadow-[0_0_10px_rgba(197,192,255,0.1)]">
+<span class="material-symbols-outlined text-[14px] text-primary">blur_on</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest">ARIA</span>
+</div>
+<!-- AI Bubble -->
+<div class="bg-surface-container-high border border-outline-variant/30 px-5 py-4 rounded-2xl rounded-bl-sm shadow-sm flex flex-col gap-md">
+<!-- Reasoning Card (Glassmorphism) -->
+<div class="bg-surface/50 backdrop-blur-md border-l-[3px] border-primary rounded-r-lg p-3 flex flex-col gap-2">
+<div class="flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+<span class="font-label-sm text-label-sm group-hover:text-primary transition-colors">See ARIA's plan</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</div>
+<div class="font-code-block text-code-block text-outline mt-1 pl-6">
+                        &gt; analyzing calendar constraints<br/>
+                        &gt; sync scheduled: 14:00 - 15:00<br/>
+                        &gt; action required: message @sarah<br/>
+                        &gt; determining optimal execution sequence...
+                    </div>
+</div>
+<!-- Text Content -->
+<p class="font-body-lg text-body-lg text-on-surface">
+                    I've reviewed your schedule. The 2 PM sync is confirmed. I'm preparing a draft message to Sarah regarding the designs now.
+                </p>
+<!-- Action Chips -->
+<div class="flex flex-wrap gap-2 mt-2">
+<button class="bg-surface-container-highest border border-outline-variant/50 hover:border-primary/50 text-on-surface-variant px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+                        Review Draft
+                    </button>
+<button class="bg-surface-container-highest border border-outline-variant/50 hover:border-primary/50 text-on-surface-variant px-3 py-1.5 rounded-lg font-label-sm text-label-sm transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                        View Schedule
+                    </button>
+</div>
+</div>
+</div>
+<!-- AI Thinking State Wrapper -->
+<div class="flex flex-col max-w-[85%] self-start gap-2 mt-4">
+<div class="flex items-center gap-3 ml-1 mb-1">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center border border-primary/20 shadow-[0_0_12px_rgba(197,192,255,0.2)]">
+<span class="material-symbols-outlined text-[14px] text-primary">blur_on</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest">ARIA</span>
+</div>
+<div class="bg-surface-container-high border border-outline-variant/30 px-5 py-4 rounded-2xl rounded-bl-sm shadow-sm flex items-center gap-3">
+<div class="dot-pulse flex gap-1.5 items-center justify-center py-1">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(197,192,255,0.5)]"></span>
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(197,192,255,0.5)]"></span>
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(197,192,255,0.5)]"></span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Input Area & Navigation Shell Wrapper -->
+<div class="fixed bottom-0 w-full z-40 bg-gradient-to-t from-background via-background/95 to-transparent pt-8 pb-4">
+<!-- Safety Bar Container (Anchored above input) -->
+<div class="max-w-3xl mx-auto px-margin-mobile mb-3">
+<div class="bg-surface-container border border-tertiary/40 shadow-[0_0_16px_rgba(255,185,80,0.15)] rounded-xl p-3 flex items-center justify-between backdrop-blur-md">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_rgba(255,185,80,0.8)] shrink-0"></div>
+<p class="font-code-block text-code-block text-on-surface truncate">
+                        Running: Open WhatsApp <span class="text-tertiary mx-1">→</span> Type message
+                    </p>
+</div>
+<button class="bg-error-container/20 hover:bg-error-container text-error rounded-full p-1.5 transition-colors border border-error/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="stop_circle">stop_circle</span>
+</button>
+</div>
+</div>
+<!-- Input Box -->
+<div class="max-w-3xl mx-auto px-margin-mobile mb-24 md:mb-6">
+<div class="bg-surface-container-high rounded-2xl p-2 flex items-end gap-2 border border-outline-variant/30 shadow-lg focus-within:border-primary/50 focus-within:shadow-[0_0_20px_rgba(197,192,255,0.1)] transition-all">
+<button class="p-2.5 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center rounded-xl shrink-0">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none outline-none font-body-lg text-body-lg text-on-surface placeholder-outline resize-none py-2.5 max-h-[120px] overflow-y-auto focus:ring-0" placeholder="Ask: Plan my day..." rows="1"></textarea>
+<button class="bg-primary text-on-primary p-2.5 rounded-xl shadow-[0_0_16px_rgba(197,192,255,0.25)] hover:bg-primary-fixed transition-colors flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<!-- JSON Blueprint: fixed bottom-0 w-full z-50 rounded-t-xl | bg-surface/70 backdrop-blur-xl -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/70 backdrop-blur-xl shadow-[0_-4px_24px_rgba(197,192,255,0.05)] md:hidden">
+<div class="flex justify-around items-center h-20 px-4 pb-safe w-full">
+<!-- Chat (Active) -->
+<button class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-4 py-1 scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined mb-1" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</button>
+<!-- Insights (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="insights">insights</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</button>
+<!-- Memory (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="Psychology">psychology</span>
+<span class="font-label-sm text-label-sm">Memory</span>
+</button>
+<!-- Settings (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</button>
+</div>
+</nav>
+</body></html>

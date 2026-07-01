@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARIA - Memory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#10131b",
+                      "inverse-primary": "#5546d7",
+                      "secondary-container": "#00d3b3",
+                      "on-tertiary-fixed-variant": "#633f00",
+                      "outline-variant": "#474554",
+                      "on-surface-variant": "#c8c4d7",
+                      "tertiary": "#ffb950",
+                      "on-background": "#e0e2ed",
+                      "surface-container": "#1d2027",
+                      "inverse-surface": "#e0e2ed",
+                      "secondary-fixed": "#55fcda",
+                      "surface-variant": "#32353d",
+                      "surface-container-highest": "#32353d",
+                      "surface-tint": "#c5c0ff",
+                      "primary-container": "#8a80ff",
+                      "on-secondary-fixed": "#00201a",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-low": "#181b23",
+                      "on-primary-fixed-variant": "#3c28bf",
+                      "surface-bright": "#363941",
+                      "on-tertiary-container": "#3c2500",
+                      "surface-container-high": "#272a32",
+                      "primary-fixed-dim": "#c5c0ff",
+                      "on-primary": "#2500a2",
+                      "outline": "#928fa0",
+                      "surface": "#10131b",
+                      "error": "#ffb4ab",
+                      "on-surface": "#e0e2ed",
+                      "on-error": "#690005",
+                      "on-secondary": "#00382e",
+                      "tertiary-fixed-dim": "#ffb950",
+                      "primary": "#c5c0ff",
+                      "tertiary-container": "#c28418",
+                      "on-tertiary": "#452b00",
+                      "tertiary-fixed": "#ffddb3",
+                      "secondary": "#45f0cf",
+                      "surface-dim": "#10131b",
+                      "on-secondary-fixed-variant": "#005143",
+                      "on-primary-container": "#1f008f",
+                      "primary-fixed": "#e3dfff",
+                      "inverse-on-surface": "#2d3038",
+                      "surface-container-lowest": "#0b0e15",
+                      "secondary-fixed-dim": "#27dfbe",
+                      "error-container": "#93000a",
+                      "on-tertiary-fixed": "#291800",
+                      "on-secondary-container": "#005547",
+                      "on-primary-fixed": "#140067"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "xs": "8px",
+                      "md": "16px",
+                      "margin-mobile": "20px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "gutter": "16px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-xl": ["Inter"],
+                      "code-block": ["JetBrains Mono"],
+                      "display-lg": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                      "display-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "code-block": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "display-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .glow-primary { box-shadow: 0 0 20px rgba(197, 192, 255, 0.4); }
+        .glow-subtle { box-shadow: 0 0 10px rgba(197, 192, 255, 0.1); }
+        .glass-panel {
+            background: rgba(40, 42, 50, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(146, 143, 160, 0.2);
+        }
+        .node-pulse { animation: pulse 3s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(197, 192, 255, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(197, 192, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 192, 255, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-md">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface/70 backdrop-blur-xl border-b border-tertiary/20 shadow-sm flex items-center justify-between px-margin-mobile h-16 z-50">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+<span class="font-display-lg text-display-lg text-primary font-bold tracking-tight">ARIA</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A futuristic, sleek 3D avatar of a digital assistant profile in cool purple and cyan tones against a deep space dark mode background, high utility aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQFO3ofpCgxBt3nWkwV6WV0da3ULwhJDEKF5bsHcV__QMGDo4_v9PioVes2uyAS8F62wJUgWc-sZBRQodHbAu1QpvzuhvrBBIRjaFUNYFGpSdunzsxipcqOGv8CNFkG3aREc35XOXJSopIYTUD8vhVjpxqm19YTU62yUnh9cX-Ra2YBZf8i-pJPedyTN60BL4y9nSqDoEfJybgKTc-2pv67TP40Ebf5qozzubBnOKp3duxeDeXXxyMlPNItgbhyltzWsRuv3AgGFjo"/>
+</div>
+</header>
+<main class="pt-[88px] px-margin-mobile md:px-lg max-w-4xl mx-auto space-y-lg">
+<!-- Header & Stats -->
+<section class="flex flex-col gap-sm">
+<h1 class="font-display-xl text-display-xl text-on-surface">Knowledge Graph</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Manage the contextual facts and connections ARIA has synthesized to personalize your experience.</p>
+</section>
+<!-- Personal Graph Visualization Area -->
+<section class="w-full h-64 bg-surface-container-high rounded-xl overflow-hidden relative border border-outline-variant/30 glow-subtle">
+<!-- Abstract Graphic Representation (Replacing complex interactive graph with visual representation) -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 to-background flex items-center justify-center">
+<div class="relative w-full h-full">
+<!-- Central Node -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-primary rounded-full flex items-center justify-center node-pulse z-10 glow-primary">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<!-- Lines connecting nodes (SVG) -->
+<svg class="absolute inset-0 w-full h-full opacity-30 stroke-primary" style="pointer-events: none;">
+<line stroke-width="2" x1="50%" x2="20%" y1="50%" y2="30%"></line>
+<line stroke-width="2" x1="50%" x2="80%" y1="50%" y2="20%"></line>
+<line stroke-width="2" x1="50%" x2="70%" y1="50%" y2="80%"></line>
+<line stroke-width="2" x1="50%" x2="25%" y1="50%" y2="75%"></line>
+</svg>
+<!-- Surrounding Nodes -->
+<div class="absolute top-[30%] left-[20%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-surface-variant rounded-full flex items-center justify-center border border-primary/40 text-secondary">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+</div>
+<div class="absolute top-[20%] left-[80%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-surface-variant rounded-full flex items-center justify-center border border-primary/40 text-tertiary">
+<span class="material-symbols-outlined text-[20px]">contacts</span>
+</div>
+<div class="absolute top-[80%] left-[70%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-surface-variant rounded-full flex items-center justify-center border border-primary/40 text-secondary-container">
+<span class="material-symbols-outlined text-[20px]">flight_takeoff</span>
+</div>
+<div class="absolute top-[75%] left-[25%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-surface-variant rounded-full flex items-center justify-center border border-primary/40 text-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">work</span>
+</div>
+</div>
+</div>
+<div class="absolute top-sm right-sm bg-surface-container/80 backdrop-blur-md px-sm py-xs rounded-lg border border-outline-variant/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[16px]">hub</span>
+<span class="font-label-sm text-label-sm text-on-surface">142 Entities Linked</span>
+</div>
+</section>
+<!-- Known Facts Categories -->
+<section class="space-y-md">
+<!-- Category: Preferences -->
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="px-md py-sm bg-surface-container-high border-b border-outline-variant/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">tune</span>
+<h2 class="font-display-lg text-[18px] text-on-surface font-semibold">Preferences</h2>
+</div>
+<ul class="divide-y divide-outline-variant/10">
+<li class="px-md py-sm flex items-center justify-between hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">coffee</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Prefers dark roast coffee</p>
+<p class="font-label-sm text-label-sm text-outline">Learned from chat 2 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-variant"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-xs text-on-surface-variant hover:text-error transition-colors rounded-full hover:bg-error/10"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</li>
+<li class="px-md py-sm flex items-center justify-between hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">schedule</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Morning productivity peak</p>
+<p class="font-label-sm text-label-sm text-outline">Inferred from task completion rates</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-variant"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-xs text-on-surface-variant hover:text-error transition-colors rounded-full hover:bg-error/10"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</li>
+</ul>
+</div>
+<!-- Category: Contacts -->
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="px-md py-sm bg-surface-container-high border-b border-outline-variant/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary text-[20px]">group</span>
+<h2 class="font-display-lg text-[18px] text-on-surface font-semibold">Contacts</h2>
+</div>
+<ul class="divide-y divide-outline-variant/10">
+<li class="px-md py-sm flex items-center justify-between hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">person</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Sarah is your design mentor</p>
+<p class="font-label-sm text-label-sm text-outline">Explicitly told</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-variant"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-xs text-on-surface-variant hover:text-error transition-colors rounded-full hover:bg-error/10"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</li>
+</ul>
+</div>
+<!-- Category: History -->
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="px-md py-sm bg-surface-container-high border-b border-outline-variant/20 flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary-container text-[20px]">history</span>
+<h2 class="font-display-lg text-[18px] text-on-surface font-semibold">History</h2>
+</div>
+<ul class="divide-y divide-outline-variant/10">
+<li class="px-md py-sm flex items-center justify-between hover:bg-surface-container-highest/50 transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">flight</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Recently traveled to Tokyo</p>
+<p class="font-label-sm text-label-sm text-outline">Extracted from email itinerary</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-variant"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-xs text-on-surface-variant hover:text-error transition-colors rounded-full hover:bg-error/10"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface-container/70 backdrop-blur-xl rounded-t-xl border-t border-tertiary/20 shadow-[0_-4px_24px_rgba(197,192,255,0.1)] md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">chat</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">insights</span>
+<span class="font-label-sm text-label-sm">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-sm text-label-sm">Memory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+</nav>
+<!-- Desktop Navigation Cluster (hidden on mobile, matches BottomNav intent) -->
+<nav class="hidden md:flex fixed top-0 right-margin-mobile h-16 items-center gap-lg z-50">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm flex items-center gap-xs" href="#">
+<span class="material-symbols-outlined">chat</span> Chat
+        </a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm flex items-center gap-xs" href="#">
+<span class="material-symbols-outlined">insights</span> Insights
+        </a>
+<a class="text-primary font-bold bg-primary-container/20 rounded-xl px-4 py-2 font-label-sm text-label-sm flex items-center gap-xs" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span> Memory
+        </a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm flex items-center gap-xs" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+        </a>
+</nav>
+</body></html>

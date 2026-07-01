@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARIA - Home / Today</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#5546d7",
+                        "surface-container-low": "#181b23",
+                        "on-secondary": "#00382e",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-variant": "#32353d",
+                        "tertiary-fixed": "#ffddb3",
+                        "on-primary-container": "#1f008f",
+                        "surface": "#10131b",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#00201a",
+                        "primary-container": "#8a80ff",
+                        "outline-variant": "#474554",
+                        "secondary-fixed-dim": "#27dfbe",
+                        "primary-fixed": "#e3dfff",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#ffb950",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "on-primary": "#2500a2",
+                        "on-primary-fixed-variant": "#3c28bf",
+                        "surface-container": "#1d2027",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0b0e15",
+                        "surface-bright": "#363941",
+                        "inverse-on-surface": "#2d3038",
+                        "on-secondary-container": "#005547",
+                        "on-surface": "#e0e2ed",
+                        "secondary-fixed": "#55fcda",
+                        "secondary": "#45f0cf",
+                        "surface-container-high": "#272a32",
+                        "secondary-container": "#00d3b3",
+                        "primary": "#c5c0ff",
+                        "background": "#10131b",
+                        "tertiary": "#ffb950",
+                        "outline": "#928fa0",
+                        "on-tertiary-container": "#3c2500",
+                        "on-secondary-fixed-variant": "#005143",
+                        "on-surface-variant": "#c8c4d7",
+                        "tertiary-container": "#c28418",
+                        "on-tertiary": "#452b00",
+                        "surface-dim": "#10131b",
+                        "inverse-surface": "#e0e2ed",
+                        "surface-tint": "#c5c0ff",
+                        "surface-container-highest": "#32353d",
+                        "on-primary-fixed": "#140067",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-background": "#e0e2ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "margin-mobile": "20px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "code-block": ["JetBrains Mono"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "code-block": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-panel { background: rgba(29, 32, 39, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(224, 226, 237, 0.05); }
+        .primary-glow { box-shadow: 0 0 20px rgba(197, 192, 255, 0.2); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pb-[100px]">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-50 sticky top-0 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-tertiary/20 shadow-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container flex-shrink-0">
+<img alt="User Profile Picture" class="w-full h-full object-cover" data-alt="A sophisticated macro shot of a sleek, futuristic avatar profile image in a dark mode UI. Deep space background with subtle neon blue and violet accents. Professional and sharp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6b8wgJU8SRuZ7BvlSqQ243LkD2XVUssn46Wbu6krS6DXWJh3GmSCh01jTHP2shnt-6yww8CSOEQ1AgQpJVCacAvmWKmXnLSDsHSRc8Bhn2jvJbZq-b1GVFv8PRtVaOJ3fetX2K0uXoBrWzEjCxSdxxYBXa5A5F-AQM8HwOc6pRrw6CDL4ao2mjKBZ2TCBxnQj8GCZ-5z5oFpkHm3Veszlv2fiYSIYx29LlEtuupjefH0Zh3MYd8Pos_8d0pic2eER2SRXGsQFHAIS"/>
+</div>
+<div>
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface">Good evening, Sid</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Monday, June 22 · 11 PM</p>
+</div>
+</div>
+<button class="relative w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full primary-glow"></span>
+</button>
+</header>
+<main class="flex-1 px-margin-mobile pt-lg flex flex-col gap-lg">
+<!-- Contextual Insight -->
+<div class="flex items-center gap-sm bg-secondary-container/10 border border-secondary/20 rounded-lg p-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">insights</span>
+<p class="font-body-md text-body-md text-secondary">You slept 5h 40m — keeping today's plan lighter.</p>
+</div>
+<!-- Section A: Hero Card -->
+<button class="w-full h-[88px] bg-surface-container-high rounded-xl p-md flex items-center justify-between hover:bg-surface-bright transition-colors text-left relative overflow-hidden group">
+<div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-r from-primary/5 to-transparent"></div>
+<div class="flex items-center gap-md relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+</div>
+<div>
+<h2 class="font-display-lg text-[20px] font-semibold text-on-surface leading-tight">Plan my day intelligently</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">AI scheduling active</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant relative z-10">arrow_forward</span>
+</button>
+<!-- Timeline Lane -->
+<div class="flex gap-md overflow-x-auto no-scrollbar pb-xs -mx-margin-mobile px-margin-mobile">
+<!-- Now Card -->
+<div class="min-w-[240px] h-[80px] bg-surface-container rounded-xl p-sm flex items-center gap-sm border-l-4 border-primary shadow-sm primary-glow flex-shrink-0">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-label-sm text-label-sm text-primary mb-1 uppercase tracking-wider">Now • 11:00 PM</p>
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Design Sync: Project Alpha</p>
+</div>
+</div>
+<!-- Next Card -->
+<div class="min-w-[240px] h-[80px] bg-surface-container-low border border-outline-variant/30 rounded-xl p-sm flex items-center gap-sm flex-shrink-0 opacity-80">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">restaurant</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">12:30 PM</p>
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Lunch Break</p>
+</div>
+</div>
+<!-- Later Card -->
+<div class="min-w-[240px] h-[80px] bg-surface-container-low border border-outline-variant/30 rounded-xl p-sm flex items-center gap-sm flex-shrink-0 opacity-60">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">fitness_center</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">6:00 PM</p>
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Gym Session</p>
+</div>
+</div>
+</div>
+<!-- Section B: Suggestions -->
+<div>
+<h3 class="font-display-lg text-[18px] font-semibold text-on-surface mb-md">Suggestions for you</h3>
+<div class="flex gap-md overflow-x-auto no-scrollbar pb-sm -mx-margin-mobile px-margin-mobile">
+<div class="min-w-[200px] h-[120px] glass-panel rounded-xl p-md flex flex-col justify-between flex-shrink-0 hover:bg-surface-container/50 transition-colors cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[18px]">mail</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-medium text-on-surface group-hover:text-secondary transition-colors">Email triage</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">12 unread items</p>
+</div>
+</div>
+<div class="min-w-[200px] h-[120px] glass-panel rounded-xl p-md flex flex-col justify-between flex-shrink-0 hover:bg-surface-container/50 transition-colors cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">psychology</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-medium text-on-surface group-hover:text-primary transition-colors">Focus block</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Ready to start</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section C: Quick Actions Strip -->
+<div class="flex gap-sm overflow-x-auto no-scrollbar pb-xs -mx-margin-mobile px-margin-mobile">
+<button class="px-md py-xs rounded-full bg-surface-container border border-outline-variant/30 flex items-center gap-xs flex-shrink-0 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">add</span>
+<span class="font-body-md text-body-md text-on-surface">New task</span>
+</button>
+<button class="px-md py-xs rounded-full bg-surface-container border border-outline-variant/30 flex items-center gap-xs flex-shrink-0 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">alarm</span>
+<span class="font-body-md text-body-md text-on-surface">Set reminder</span>
+</button>
+<button class="px-md py-xs rounded-full bg-surface-container border border-outline-variant/30 flex items-center gap-xs flex-shrink-0 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">edit_note</span>
+<span class="font-body-md text-body-md text-on-surface">Quick note</span>
+</button>
+</div>
+<!-- Section D: Recent Activity -->
+<div>
+<div class="flex justify-between items-end mb-md">
+<h3 class="font-display-lg text-[18px] font-semibold text-on-surface">Recent Activity</h3>
+<button class="font-body-md text-body-md text-primary hover:opacity-80">See all</button>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Activity 1 -->
+<div class="bg-surface-container p-md rounded-xl flex items-start gap-md">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 primary-glow">
+<span class="material-symbols-outlined text-on-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface">Drafted response to <span class="font-medium text-primary">Marketing Team</span></p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">10 mins ago</p>
+</div>
+<div class="px-sm py-1 rounded-full bg-secondary-container/20 border border-secondary/30">
+<span class="font-label-sm text-label-sm text-secondary">Draft</span>
+</div>
+</div>
+<!-- Activity 2 -->
+<div class="bg-surface-container p-md rounded-xl flex items-start gap-md">
+<div class="w-8 h-8 rounded-full bg-tertiary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-tertiary text-[16px]" style="font-variation-settings: 'FILL' 1;">cloud_download</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface">Summarized <span class="font-medium text-tertiary">Q2 Financial Report</span></p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">1 hour ago</p>
+</div>
+<div class="px-sm py-1 rounded-full bg-surface-variant border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Saved</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section E: Health Snapshot -->
+<div class="bg-surface-container-high rounded-xl p-md flex flex-col gap-md relative overflow-hidden mb-xl">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+<h3 class="font-display-lg text-[18px] font-semibold text-on-surface relative z-10 flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">monitor_heart</span>
+                Health Snapshot
+            </h3>
+<div class="grid grid-cols-3 gap-sm relative z-10">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Steps</span>
+<span class="font-display-lg text-[22px] font-bold text-on-surface">4,210</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Sleep</span>
+<span class="font-display-lg text-[22px] font-bold text-secondary">5h 40m</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">HR (Avg)</span>
+<span class="font-display-lg text-[22px] font-bold text-on-surface">68 bpm</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-lg p-sm mt-xs relative z-10 border-l-2 border-secondary">
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Recovery is slightly below baseline. Hydrate and aim for an earlier bedtime tonight.</p>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-[90px] right-margin-mobile w-14 h-14 bg-primary rounded-[16px] flex items-center justify-center shadow-lg shadow-primary/20 hover:bg-primary-fixed transition-colors z-40 primary-glow active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-primary text-[28px]">mic</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center px-md pb-xs bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl rounded-full mx-margin-mobile mb-xs h-[68px] border border-tertiary/20 shadow-lg shadow-primary/10">
+<button class="flex flex-col items-center justify-center w-16 h-full Active: scale-90 duration-200 group">
+<div class="bg-primary-container text-on-primary-container rounded-full p-3 transition-colors">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<span class="font-label-sm text-label-sm hidden mt-1">home</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors group">
+<div class="p-3">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+</div>
+<span class="font-label-sm text-label-sm hidden mt-1">chat_bubble</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors group">
+<div class="p-3">
+<span class="material-symbols-outlined text-[24px]">event_repeat</span>
+</div>
+<span class="font-label-sm text-label-sm hidden mt-1">event_repeat</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors group">
+<div class="p-3">
+<span class="material-symbols-outlined text-[24px]">insights</span>
+</div>
+<span class="font-label-sm text-label-sm hidden mt-1">insights</span>
+</button>
+</nav>
+</body></html>

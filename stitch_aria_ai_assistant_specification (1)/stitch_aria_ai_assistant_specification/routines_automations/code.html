@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARIA - Routines &amp; Automation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#005547",
+                        "on-secondary": "#00382e",
+                        "surface-container-highest": "#32353d",
+                        "on-tertiary": "#452b00",
+                        "on-primary-fixed-variant": "#3c28bf",
+                        "on-tertiary-fixed": "#291800",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1d2027",
+                        "on-error": "#690005",
+                        "tertiary-container": "#c28418",
+                        "secondary-fixed": "#55fcda",
+                        "primary": "#c5c0ff",
+                        "surface": "#10131b",
+                        "surface-variant": "#32353d",
+                        "tertiary-fixed-dim": "#ffb950",
+                        "surface-tint": "#c5c0ff",
+                        "inverse-surface": "#e0e2ed",
+                        "background": "#10131b",
+                        "on-primary-fixed": "#140067",
+                        "secondary": "#45f0cf",
+                        "on-secondary-fixed-variant": "#005143",
+                        "outline": "#928fa0",
+                        "on-primary": "#2500a2",
+                        "on-surface-variant": "#c8c4d7",
+                        "on-surface": "#e0e2ed",
+                        "on-background": "#e0e2ed",
+                        "secondary-container": "#00d3b3",
+                        "surface-container-lowest": "#0b0e15",
+                        "secondary-fixed-dim": "#27dfbe",
+                        "primary-container": "#8a80ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-container-low": "#181b23",
+                        "inverse-primary": "#5546d7",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00201a",
+                        "inverse-on-surface": "#2d3038",
+                        "surface-container-high": "#272a32",
+                        "tertiary": "#ffb950",
+                        "primary-fixed-dim": "#c5c0ff",
+                        "surface-dim": "#10131b",
+                        "tertiary-fixed": "#ffddb3",
+                        "outline-variant": "#474554",
+                        "on-tertiary-container": "#3c2500",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#1f008f",
+                        "primary-fixed": "#e3dfff",
+                        "surface-bright": "#363941"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "code-block": ["JetBrains Mono"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-block": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .pt-safe { padding-top: env(safe-area-inset-top, 20px); }
+        
+        /* Custom Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #68D391;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: theme('colors.primary');
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+        .toggle-label {
+            width: 44px;
+            height: 24px;
+            background-color: theme('colors.surface-variant');
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .toggle-label:after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.2s ease-in-out;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-safe pb-safe selection:bg-primary selection:text-on-primary antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-tertiary/20 shadow-sm pt-safe">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary scale-95 active:scale-90 transition-transform duration-200 cursor-pointer" data-icon="blur_on">blur_on</span>
+<h1 class="font-display-lg text-display-lg font-bold tracking-tight text-primary">ARIA</h1>
+</div>
+<button aria-label="Add Routine" class="p-xs rounded-full hover:bg-surface-variant/50 transition-colors text-on-surface-variant scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-3xl mx-auto px-margin-mobile pt-24 pb-32 flex flex-col gap-lg">
+<!-- Header Section -->
+<div class="flex flex-col gap-sm">
+<h2 class="font-display-xl text-display-xl text-on-surface">Routines</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg">Manage automated sequences to streamline your daily workflow.</p>
+</div>
+<!-- Tabs -->
+<div class="flex items-center gap-xs border-b border-surface-variant pb-xs">
+<button class="px-md py-xs rounded-lg bg-surface-variant text-on-surface font-label-sm text-label-sm transition-colors">Active (3)</button>
+<button class="px-md py-xs rounded-lg text-on-surface-variant hover:bg-surface-variant/50 font-label-sm text-label-sm transition-colors">Library</button>
+<button class="px-md py-xs rounded-lg text-on-surface-variant hover:bg-surface-variant/50 font-label-sm text-label-sm transition-colors">Logs</button>
+</div>
+<!-- Active Routines List -->
+<div class="flex flex-col gap-md">
+<!-- Routine Card 1 -->
+<div class="bg-surface-container rounded-[16px] p-md border border-surface-variant/50 flex flex-col gap-md hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="wb_sunny">wb_sunny</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Morning startup</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">System Init</span>
+</div>
+</div>
+<!-- Toggle -->
+<div class="relative inline-block w-11 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer" for="toggle1"></label>
+</div>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant bg-surface-container-lowest/50 p-xs rounded-lg border border-surface-variant/30">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="font-label-sm text-label-sm">Every weekday @ 7:00 AM</span>
+</div>
+<div class="flex items-center gap-xs pt-xs border-t border-surface-variant/30 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-primary font-label-sm text-label-sm hover:underline flex items-center gap-base">
+<span class="material-symbols-outlined text-[14px]" data-icon="edit">edit</span> Edit
+                    </button>
+<span class="text-surface-variant">•</span>
+<button class="text-on-surface-variant font-label-sm text-label-sm hover:text-error flex items-center gap-base transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="delete">delete</span> Remove
+                    </button>
+</div>
+</div>
+<!-- Routine Card 2 -->
+<div class="bg-surface-container rounded-[16px] p-md border border-surface-variant/50 flex flex-col gap-md hover:bg-surface-container-high transition-colors group opacity-70 hover:opacity-100">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="focus_mode">plus_code</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Deep work sprint</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Focus Sequence</span>
+</div>
+</div>
+<!-- Toggle -->
+<div class="relative inline-block w-11 mr-2 align-middle select-none">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer" for="toggle2"></label>
+</div>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant bg-surface-container-lowest/50 p-xs rounded-lg border border-surface-variant/30">
+<span class="material-symbols-outlined text-[16px]" data-icon="touch_app">touch_app</span>
+<span class="font-label-sm text-label-sm">Manual trigger</span>
+</div>
+<div class="flex items-center gap-xs pt-xs border-t border-surface-variant/30 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-primary font-label-sm text-label-sm hover:underline flex items-center gap-base">
+<span class="material-symbols-outlined text-[14px]" data-icon="edit">edit</span> Edit
+                    </button>
+<span class="text-surface-variant">•</span>
+<button class="text-on-surface-variant font-label-sm text-label-sm hover:text-error flex items-center gap-base transition-colors">
+<span class="material-symbols-outlined text-[14px]" data-icon="delete">delete</span> Remove
+                    </button>
+</div>
+</div>
+<!-- Routine Card 3 (Example of error state/disconnected) -->
+<div class="bg-surface-container rounded-[16px] p-md border border-error/20 flex flex-col gap-md hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-variant/50 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="cloud_sync">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">Nightly Backup</h3>
+<span class="font-label-sm text-label-sm text-error flex items-center gap-base">
+<span class="material-symbols-outlined text-[12px]" data-icon="warning">warning</span> Auth required
+                            </span>
+</div>
+</div>
+<!-- Toggle -->
+<div class="relative inline-block w-11 mr-2 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle3" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer" for="toggle3"></label>
+</div>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant bg-surface-container-lowest/50 p-xs rounded-lg border border-surface-variant/30">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="font-label-sm text-label-sm">Every day @ 11:30 PM</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-24 right-margin-mobile z-40 bg-primary text-on-primary rounded-[16px] px-md py-sm shadow-[0_4px_24px_rgba(197,192,255,0.25)] flex items-center gap-sm hover:scale-105 active:scale-95 transition-transform duration-200 ease-out hidden md:flex">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="font-label-sm text-label-sm font-semibold">Create new</span>
+</button>
+<!-- Mobile FAB (Icon only) -->
+<button class="fixed bottom-24 right-margin-mobile z-40 w-14 h-14 bg-primary text-on-primary rounded-full shadow-[0_4px_24px_rgba(197,192,255,0.25)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-200 ease-out md:hidden">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/70 backdrop-blur-xl border-t border-tertiary/20 shadow-[0_-4px_24px_rgba(197,192,255,0.1)] flex justify-around items-center h-20 px-4 pb-safe md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all group">
+<span class="material-symbols-outlined group-active:scale-95 duration-150 ease-out" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">Chat</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all group">
+<span class="material-symbols-outlined group-active:scale-95 duration-150 ease-out" data-icon="insights">insights</span>
+<span class="font-label-sm text-label-sm mt-1">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all group">
+<span class="material-symbols-outlined group-active:scale-95 duration-150 ease-out" data-icon="Psychology">psychology</span>
+<span class="font-label-sm text-label-sm mt-1">Memory</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-4 py-1 scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined" data-icon="settings" data-weight="fill" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm mt-1 font-bold">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple logic to handle toggle states visually if needed beyond CSS
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const card = e.target.closest('.bg-surface-container');
+                if(e.target.checked) {
+                    card.classList.remove('opacity-70');
+                } else {
+                    card.classList.add('opacity-70');
+                }
+            });
+        });
+    </script>
+</body></html>

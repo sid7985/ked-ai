@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">KEDai</string>
+    <string name="accessibility_service_description">KEDai uses accessibility to help you automate tasks across apps — sending messages, navigating screens, and filling forms on your behalf. Your data stays on-device and is never shared without your explicit permission.</string>
+</resources>

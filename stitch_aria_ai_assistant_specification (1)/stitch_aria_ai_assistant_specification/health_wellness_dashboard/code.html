@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Health &amp; Wellness Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffddb3",
+                    "surface-container-high": "#272a32",
+                    "outline": "#928fa0",
+                    "surface-tint": "#c5c0ff",
+                    "secondary-fixed": "#55fcda",
+                    "on-primary": "#2500a2",
+                    "on-error-container": "#ffdad6",
+                    "inverse-on-surface": "#2d3038",
+                    "on-primary-container": "#1f008f",
+                    "surface": "#10131b",
+                    "on-secondary": "#00382e",
+                    "background": "#10131b",
+                    "secondary-container": "#00d3b3",
+                    "on-tertiary-container": "#3c2500",
+                    "surface-bright": "#363941",
+                    "surface-dim": "#10131b",
+                    "outline-variant": "#474554",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#ffb950",
+                    "secondary": "#45f0cf",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "tertiary-container": "#c28418",
+                    "on-secondary-container": "#005547",
+                    "inverse-surface": "#e0e2ed",
+                    "on-primary-fixed-variant": "#3c28bf",
+                    "primary": "#c5c0ff",
+                    "on-tertiary-fixed": "#291800",
+                    "on-secondary-fixed-variant": "#005143",
+                    "on-tertiary": "#452b00",
+                    "on-secondary-fixed": "#00201a",
+                    "surface-container-low": "#181b23",
+                    "on-surface-variant": "#c8c4d7",
+                    "primary-fixed": "#e3dfff",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "on-background": "#e0e2ed",
+                    "surface-container-highest": "#32353d",
+                    "on-surface": "#e0e2ed",
+                    "secondary-fixed-dim": "#27dfbe",
+                    "surface-container": "#1d2027",
+                    "primary-container": "#8a80ff",
+                    "primary-fixed-dim": "#c5c0ff",
+                    "surface-variant": "#32353d",
+                    "surface-container-lowest": "#0b0e15",
+                    "on-primary-fixed": "#140067",
+                    "tertiary": "#ffb950",
+                    "inverse-primary": "#5546d7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "xs": "8px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "display-xl": ["Inter"],
+                    "code-block": ["JetBrains Mono"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code-block": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(29, 32, 39, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        /* Custom Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #c5c0ff;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #8a80ff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden pb-32">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-50 sticky top-0 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl shadow-sm border-b border-tertiary/20">
+<div class="h-10 w-10 rounded-full overflow-hidden border border-outline/30 flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A close-up, high-quality profile portrait of a modern professional in a softly lit, futuristic setting. The lighting is cinematic with subtle cool blue and warm ambient highlights, reflecting a premium AI companion aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5yHPBNqHE1VkmZZ_SvPTeXNgjLjMYe5LhbJSiDTMAjpfjKwCk83JcVwvLMYcC-hyChFpd1YgHbolEPCUAY0_MvzuTJVgxuK9R2kpAtvYY5gxDzpB78YdDL-3so_w37NrM-THZuJLR1JHbR39Xd8uiU3RXeA5P7kCwWVJezXsvcC9nEwCXz7XvS3W_znjkQ9AhT7fuSw9HfPfnmv2Ea7cZZjRetMT9jag4dfJHfkIIIL3pRKhIR5vqxYVlsXINDCgD6I25S9BprpHl"/>
+</div>
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface truncate px-md">Good morning, User</h1>
+<button class="text-primary dark:text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 transition-transform flex-shrink-0">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="max-w-4xl mx-auto flex flex-col gap-lg mt-md">
+<!-- Contextual Sub-Header -->
+<section class="flex justify-between items-end px-margin-mobile pt-sm">
+<h2 class="font-display-xl text-display-xl text-on-surface">Your Health</h2>
+<button class="flex items-center gap-base text-secondary hover:opacity-80 transition-opacity p-2 rounded-lg bg-surface-container-high/50 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span class="font-label-sm text-label-sm">Sync</span>
+</button>
+</section>
+<!-- Today's Snapshot (Surface-2) -->
+<section class="mx-margin-mobile bg-surface-container-high rounded-[16px] p-md flex flex-col md:flex-row gap-lg shadow-lg border border-outline-variant/20 relative overflow-hidden">
+<!-- Subtle background glow -->
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Steps (Col 1) -->
+<div class="flex-1 flex flex-col items-center justify-center p-sm bg-surface-container rounded-xl">
+<div class="relative w-24 h-24 mb-sm">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="40.19" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[24px]">directions_walk</span>
+</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-display-lg text-on-surface">8,420</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-base">of 10,000 goal</div>
+</div>
+</div>
+<!-- Sleep (Col 2) -->
+<div class="flex-1 flex flex-col justify-between p-sm bg-surface-container rounded-xl">
+<div class="flex items-center gap-xs text-primary mb-md">
+<span class="material-symbols-outlined">mode_night</span>
+<span class="font-label-sm text-label-sm">Sleep</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-surface mb-xs">5h 40m</div>
+<!-- Breakdown Bar -->
+<div class="w-full h-3 rounded-full bg-surface-container-highest flex overflow-hidden">
+<div class="h-full bg-primary" style="width: 40%;" title="Deep Sleep"></div>
+<div class="h-full bg-primary-container" style="width: 45%;" title="Light Sleep"></div>
+<div class="h-full bg-tertiary" style="width: 15%;" title="Awake"></div>
+</div>
+<div class="flex justify-between mt-base font-label-sm text-label-sm text-on-surface-variant opacity-70">
+<span>Deep</span>
+<span>Light</span>
+</div>
+</div>
+</div>
+<!-- Heart Rate (Col 3) -->
+<div class="flex-1 flex flex-col justify-between p-sm bg-surface-container rounded-xl">
+<div class="flex items-center gap-xs text-error mb-md">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-sm text-label-sm text-on-surface">Heart Rate</span>
+</div>
+<div class="flex items-end gap-sm">
+<div class="font-display-lg text-display-lg text-on-surface">62</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-1">BPM</div>
+</div>
+<!-- Sparkline Placeholder -->
+<div class="w-full h-8 mt-xs border-b border-error/30 relative flex items-end">
+<svg class="w-full h-full text-error opacity-70" preserveaspectratio="none" viewbox="0 0 100 20">
+<polyline fill="none" points="0,15 20,15 30,5 40,18 50,12 60,15 80,15 100,10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+</svg>
+</div>
+</div>
+</section>
+<!-- ARIA's Suggestions -->
+<section class="px-margin-mobile flex flex-col gap-sm">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">auto_awesome</span>
+                ARIA Insights
+            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<!-- Action Nudge -->
+<div class="bg-surface-container rounded-[16px] p-md flex flex-col gap-sm border border-outline-variant/10 shadow-sm relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+<div class="font-body-lg text-body-lg text-on-surface leading-tight">Walk 2,800 more steps today to hit your weekly streak.</div>
+<div class="mt-auto pt-sm">
+<button class="inline-flex items-center justify-center gap-base bg-surface-container-highest text-on-surface hover:bg-surface-variant rounded-full px-4 py-2 font-label-sm text-label-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">directions_run</span>
+                            Go for a walk
+                        </button>
+</div>
+</div>
+<!-- Recovery Insight -->
+<div class="bg-surface-container rounded-[16px] p-md border-l-4 border-tertiary shadow-sm flex flex-col gap-sm">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-tertiary">battery_charging_20</span>
+<div class="font-body-md text-body-md text-on-surface">Consider a lighter afternoon. Your sleep quality was below average, and recovery is currently low.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Habit Tracking -->
+<section class="px-margin-mobile flex flex-col gap-sm mt-sm">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant">Habit Streaks</h3>
+<div class="bg-surface-container-low rounded-[16px] border border-outline-variant/10 overflow-hidden">
+<!-- Habit Row 1 -->
+<div class="flex items-center justify-between p-md border-b border-outline-variant/10">
+<span class="font-body-md text-body-md text-on-surface">Morning Meditation</span>
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-highest ring-1 ring-outline/30 ring-offset-1 ring-offset-surface-container-low"></div>
+</div>
+</div>
+<!-- Habit Row 2 -->
+<div class="flex items-center justify-between p-md">
+<span class="font-body-md text-body-md text-on-surface">No Sugar</span>
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-secondary opacity-40"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full border border-dashed border-outline-variant"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reminders -->
+<section class="px-margin-mobile flex flex-col gap-sm mt-sm mb-xl">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant">Active Reminders</h3>
+<div class="flex flex-col gap-2">
+<!-- Reminder Item -->
+<label class="flex items-center justify-between p-sm bg-surface-container rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Drink water</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-on-primary border-4 border-surface appearance-none cursor-pointer z-10 top-0 transition-all duration-300" id="toggle1" name="toggle" type="checkbox"/>
+<div class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer transition-colors duration-300"></div>
+</div>
+</label>
+<!-- Reminder Item -->
+<label class="flex items-center justify-between p-sm bg-surface-container rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">accessibility_new</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Stretch</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-outline border-4 border-surface appearance-none cursor-pointer z-10 top-0 transition-all duration-300" id="toggle2" name="toggle" type="checkbox"/>
+<div class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer transition-colors duration-300"></div>
+</div>
+</label>
+<!-- Reminder Item -->
+<label class="flex items-center justify-between p-sm bg-surface-container rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">nights_stay</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Wind-down</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-on-primary border-4 border-surface appearance-none cursor-pointer z-10 top-0 transition-all duration-300" id="toggle3" name="toggle" type="checkbox"/>
+<div class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer transition-colors duration-300"></div>
+</div>
+</label>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center px-md pb-xs bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-xl rounded-full mx-margin-mobile mb-xs h-[68px] border border-tertiary/20 shadow-lg shadow-primary/10 max-w-4xl md:mx-auto">
+<a class="text-on-surface-variant p-3 hover:bg-surface-variant/50 rounded-full transition-colors active:scale-90 duration-200 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="text-on-surface-variant p-3 hover:bg-surface-variant/50 rounded-full transition-colors active:scale-90 duration-200 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+</a>
+<a class="text-on-surface-variant p-3 hover:bg-surface-variant/50 rounded-full transition-colors active:scale-90 duration-200 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+</a>
+<a class="bg-primary-container text-on-primary-container rounded-full p-3 hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</a>
+</nav>
+</body></html>
